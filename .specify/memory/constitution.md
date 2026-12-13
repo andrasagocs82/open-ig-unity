@@ -1,19 +1,16 @@
 <!--
 Sync Impact Report
-- Version change: uninitialized template -> 1.0.0
+- Version change: 1.0.0 -> 1.1.0
 - Modified principles:
-  - Template placeholder 1 -> I. Build on Open-IG, Never From Scratch
-  - Template placeholder 2 -> II. Gameplay and Aesthetic Fidelity
-  - Template placeholder 3 -> III. Strict Separation of UI and Game Core
-  - Template placeholder 4 -> IV. Licensing and Asset Isolation (NON-NEGOTIABLE)
-  - Template placeholder 5 -> V. Solo-Hobby Simplicity and Incremental Validation
+  - None (Core Principles I-V unchanged)
+- Modified sections:
+  - Technical and Architectural Constraints (updated Presentation Paradigm to in-process Java 2D UI replacement; removed Unity preference and resolved host-language boundary decision)
 - Added sections:
-  - Technical and Architectural Constraints
-  - Development Workflow and Quality Gates
+  - None
 - Removed sections:
   - None
 - Follow-up TODOs:
-  - None (open architectural, platform, and UI-licensing decisions are intentionally kept out of the constitution and deferred to project research and specification phases).
+  - None (specific Java 2D framework choice, upstream collaboration, and new UI-code licensing remain deferred to planning and ADRs)
 -->
 # Open-IG Modernisation Constitution
 
@@ -73,19 +70,10 @@ abstractions, and validating feasibility empirically before scaling implementati
 
 ## Technical and Architectural Constraints
 
-- **Presentation Paradigm**: The project targets a modern 2D presentation layer (with a modern
-  2D game framework such as Unity preferred, contingent on vertical-slice cost and boundary
-  validation against alternatives).
-- **Version Independence**: This constitution MUST NOT hard-code specific runtime, engine,
-  framework, or package versions; concrete dependency versions belong in build and project
-  manifests rather than governance rules.
-- **Cross-Cutting UI Standards**: Modern display scaling, resolution independence, window
-  management, input ergonomics, and accessibility MUST be addressed as shared architectural
-  concerns rather than ad-hoc per-screen workarounds.
-- **Deferred Architectural Decisions**: Open questions—including whether to bridge to the Java
-  core, port logic, or replace the UI in-place, target platforms, upstream contribution versus
-  forking, and the specific license for new UI code—MUST remain open until informed by
-  codebase analysis and resolved in explicit specification or architecture decision records.
+- **Presentation Paradigm**: The project stays on Open-IG's native runtime and replaces the legacy desktop UI with a modern in-process 2D presentation layer, avoiding cross-language bridges or full simulation rewrites.
+- **Version Independence**: This constitution MUST NOT hard-code specific runtime, engine, framework, or package versions; concrete dependency versions belong in build and project manifests rather than governance rules.
+- **Cross-Cutting UI Standards**: Modern display scaling, resolution independence, window management, input ergonomics, and accessibility MUST be addressed as shared architectural concerns rather than ad-hoc per-screen workarounds.
+- **Deferred Architectural Decisions**: Remaining open questions—including the specific 2D UI framework selection, upstream contribution versus maintaining a standalone fork, and the exact license for newly authored UI code within Open-IG's open-source obligations—MUST be resolved in explicit specification or architecture decision records prior to broad rollout.
 
 ## Development Workflow and Quality Gates
 
@@ -118,4 +106,4 @@ abstractions, and validating feasibility empirically before scaling implementati
   isolation, avoidance of from-scratch rewrites, and absence of hard-coded versions or feature
   specifications in governance documents.
 
-**Version**: 1.0.0 | **Ratified**: 2026-12-13 | **Last Amended**: 2026-12-13
+**Version**: 1.1.0 | **Ratified**: 2026-12-13 | **Last Amended**: 2026-12-13

@@ -8,6 +8,16 @@
 
 **Input**: User description: "Modernized display shell, resolution-independent HUD, input ergonomics, localization/settings controls, and vertical-slice integration with the Open-IG simulation lifecycle."
 
+## Clarifications
+
+### Session 2026-12-13
+
+- Q: Which target platforms must the modernized UI shell support for the initial release? → A: Linux and Windows desktops (macOS best-effort).
+- Q: How should the modernized UI adapt original 4:3 game layouts to modern 16:9 and ultrawide displays? → A: Hybrid layout: widescreen edge-anchored HUD for maps and menus, with aspect-locked framing for fixed-ratio FMV and painted rooms.
+- Q: Which input methods must the modernized UI shell support in v1? → A: Mouse and keyboard hotkeys primary, plus keyboard focus navigation in menus and dialogs.
+- Q: Which accessibility capabilities must be included in v1 of the modernized UI shell? → A: UI/font scaling, high-legibility font option, subtitles, colorblind-safe status indicators (icons/labels alongside color), and remappable keyboard shortcuts.
+- Q: What minimal end-to-end flow defines completion for this `001-modern-ui-shell` vertical slice? → A: Minimal start/load entry into one live simulation screen with persistent HUD, speed/pause, alerts, settings, and switcher links.
+
 ## User Scenarios & Testing *(mandatory)*
 
 ### User Story 1 - Resolution-Independent Windowing & Persistent HUD (Priority: P1)
@@ -16,12 +26,12 @@ A player launches the modernized game on a modern widescreen or high-DPI desktop
 
 **Why this priority**: Every playable screen depends on scalable display presentation, persistent status visibility, and screen navigation; this forms the mandatory end-to-end vertical slice validating the modernized UI against the underlying simulation.
 
-**Independent Test**: Can be fully tested by launching a single representative campaign session, resizing the game window across multiple aspect ratios and DPI scales, toggling fullscreen/windowed modes, switching between screens via the navigation menu, and verifying simulation speed controls and resource readouts update smoothly.
+**Independent Test**: Can be fully tested via a minimal start/load entry into a single live strategic screen (such as the Starmap), resizing the game window across multiple aspect ratios and DPI scales, toggling fullscreen/windowed modes, exercising the screen navigation menu (including clear placeholder states for unbuilt screens), and verifying simulation speed controls, alerts, settings, and resource readouts update smoothly.
 
 **Acceptance Scenarios**:
 
-1. **Given** a player opens the game on a high-resolution or widescreen monitor, **When** the window renders or is resized across supported window/fullscreen modes, **Then** all HUD elements, fonts, and interactive hit targets scale proportionally without overlapping or clipping.
-2. **Given** an active game session, **When** the player opens the screen navigation menu or uses screen shortcuts, **Then** the player can switch cleanly between active game screens while the persistent status bar continues reflecting current credits, time, and empire status.
+1. **Given** a player opens the game on a high-resolution or widescreen monitor, **When** the window renders or is resized across supported window/fullscreen modes, **Then** strategic maps and menus adapt cleanly with edge-anchored HUD panels while fixed-ratio FMV and painted scenes preserve aspect ratio without stretching, overlapping, or clipping.
+2. **Given** an active game session entered via minimal start/load flow, **When** the player opens the screen navigation menu or uses screen shortcuts, **Then** the player can switch cleanly between the live vertical-slice view, settings/overlays, and clear placeholder indicators for downstream unbuilt screens while the persistent status bar continues reflecting current credits, time, and empire status.
 3. **Given** an active game session, **When** the player pauses or changes simulation speed from the HUD, **Then** the underlying game clock pauses or advances at the selected rate while UI responsiveness remains uninterrupted.
 
 ---
@@ -54,7 +64,7 @@ A player customizes mouse behavior, keyboard shortcuts, audio volume/mute settin
 
 1. **Given** the player opens the settings menu, **When** they adjust music/effect/speech volumes or mute controls, **Then** audio output updates immediately and persists across sessions.
 2. **Given** a supported language pack is available, **When** the player selects a different interface language, **Then** HUD labels, tooltips, and system text update to the selected language.
-3. **Given** a player relies on keyboard shortcuts or scroll/drag interactions, **When** they use standard navigation keys or mouse actions, **Then** shortcuts and pointer gestures respond consistently across screens.
+3. **Given** a player relies on keyboard shortcuts, focus navigation in menus/dialogs, or pointer scroll/drag interactions, **When** they use standard navigation keys, tab/arrow focus, or mouse actions, **Then** shortcuts, focus highlights, and pointer gestures respond consistently across screens.
 
 ### Edge Cases
 
@@ -66,13 +76,13 @@ A player customizes mouse behavior, keyboard shortcuts, audio volume/mute settin
 
 ### Functional Requirements
 
-- **FR-001**: System MUST render the user interface with resolution-independent scaling across windowed, borderless, and fullscreen display modes while preserving original gameplay aspect clarity.
+- **FR-001**: System MUST render the user interface with resolution-independent scaling across windowed, borderless, and fullscreen display modes on Linux and Windows desktops (with macOS best-effort), using a hybrid layout: widescreen edge-anchored HUD for maps and menus, and aspect-locked framing for fixed-ratio FMV and painted room scenes.
 - **FR-002**: System MUST provide a persistent status bar displaying essential empire state (treasury, game date/time, simulation speed controls, and active alerts) across strategic gameplay screens.
-- **FR-003**: System MUST provide a unified screen navigation menu and keyboard shortcuts to move between unlocked gameplay views without losing simulation state.
+- **FR-003**: System MUST provide a unified screen navigation menu and keyboard shortcuts to move between unlocked gameplay views without losing simulation state, with mouse-and-keyboard hotkeys primary plus keyboard focus navigation across menus and dialogs. For the `001-modern-ui-shell` vertical slice, the shell MUST support minimal start/load entry into one live simulation view alongside clear placeholder destinations for screens owned by subsequent features.
 - **FR-004**: System MUST maintain a strict boundary between presentation state and core game simulation state so UI layout changes never alter underlying game rules or progression.
 - **FR-005**: System MUST surface real-time event notifications, a reviewable notification history, and an active mission objectives display synchronized with simulation events.
 - **FR-006**: System MUST provide contextual tooltips for HUD controls, resource readouts, and planet/empire problem icons, with a setting to enable or disable them.
-- **FR-007**: System MUST allow players to configure display, mouse, accessibility (font scaling/readability, subtitles), audio (music, effects, voice volume and mute), and language preferences, persisting settings between sessions.
+- **FR-007**: System MUST allow players to configure display, mouse, accessibility (UI/font scaling, high-legibility font option, subtitles, colorblind-safe status indicators pairing icons or labels with color, and remappable keyboard shortcuts), audio (music, effects, voice volume and mute), and language preferences, persisting settings between sessions.
 - **FR-008**: System MUST ensure original game assets referenced by the shell remain logically separated from newly authored UI definitions in accordance with project licensing isolation rules.
 
 ### Key Entities
@@ -93,6 +103,7 @@ A player customizes mouse behavior, keyboard shortcuts, audio volume/mute settin
 
 ## Assumptions
 
-- Desktop operating systems with mouse and keyboard are the primary target for the initial vertical slice; touch and controller support may be added incrementally once pointer/keyboard ergonomics are validated.
+- Linux and Windows desktop operating systems with mouse and keyboard are the primary supported targets for v1, with macOS supported on a best-effort basis; touch, mobile, and console platforms are out of scope unless added in a later feature.
 - The modernized shell connects to Open-IG's authoritative simulation state and preserves Open-IG's supported languages and original gameplay mechanics.
 - Original audio, visual, and video assets from Open-IG are loaded from an isolated asset location rather than bundled into newly licensed UI code.
+- For the `001-modern-ui-shell` vertical slice, full pre-game menu flows (`002-menu-profiles-saves`) and full domain screens (`003`–`010`) remain out of scope beyond minimal session entry and one live simulation screen to prove the core boundary.
